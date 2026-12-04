@@ -25,7 +25,17 @@ public class TimetableService {
     public TimetableResponse forRollNumber(String rollNumber) {
         Student student = students.findByRollNumber(rollNumber)
                 .orElseThrow(() -> new NotFoundException("Student not found: " + rollNumber));
+        return build(student);
+    }
 
+    @Transactional(readOnly = true)
+    public TimetableResponse forEmail(String email) {
+        Student student = students.findByUserEmail(email)
+                .orElseThrow(() -> new NotFoundException("No student record for this account"));
+        return build(student);
+    }
+
+    private TimetableResponse build(Student student) {
         List<Course> courses = enrollments.findByStudentId(student.getId()).stream()
                 .map(Enrollment::getCourse)
                 .sorted(Comparator.comparing(Course::getCourseCode))

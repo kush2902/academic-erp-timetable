@@ -3,6 +3,8 @@ package in.ac.iiitb.erp.controller;
 import in.ac.iiitb.erp.dto.TimetableResponse;
 import in.ac.iiitb.erp.service.TimetableService;
 import jakarta.validation.constraints.Pattern;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -14,7 +16,13 @@ public class TimetableController {
         this.service = service;
     }
 
-    // Open to everyone until Step 4, where it becomes Admin only
+    // Normal User: the email comes from the verified token, never from the request
+    @GetMapping("/me/timetable")
+    public TimetableResponse myTimetable(@AuthenticationPrincipal Jwt jwt) {
+        return service.forEmail(jwt.getSubject());
+    }
+
+    // Admin only (see SecurityConfig)
     @GetMapping("/{rollNumber}/timetable")
     public TimetableResponse timetable(
             @PathVariable

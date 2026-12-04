@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Login test</title>
+<h3>Back-end login test (local development only)</h3>
+<p><input id="cid" size="80" placeholder="Paste your Google OAuth client ID"> <button id="go">Load button</button></p>
+<div id="btn"></div>
+<pre id="out" style="white-space:pre-wrap;word-break:break-all"></pre>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+const out = document.getElementById("out");
+async function onLogin(response) {
+  try {
+    const res = await fetch("http://localhost:8080/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken: response.credential })
+    });
+    out.textContent = "Status " + res.status + "\n" + await res.text();
+  } catch (e) {
+    out.textContent = "Could not reach the back end: " + e.message;
+  }
+}
+document.getElementById("go").onclick = () => {
+  google.accounts.id.initialize({ client_id: document.getElementById("cid").value.trim(), callback: onLogin });
+  google.accounts.id.renderButton(document.getElementById("btn"), { theme: "outline" });
+};
+</script>

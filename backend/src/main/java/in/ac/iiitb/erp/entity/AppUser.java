@@ -15,6 +15,8 @@ public class AppUser {
 
     protected AppUser() {}
 
+    public void linkGoogle(String sub) { this.googleSub = sub; }
+
     public Long getId() { return id; }
     public String getEmail() { return email; }
     public String getGoogleSub() { return googleSub; }
