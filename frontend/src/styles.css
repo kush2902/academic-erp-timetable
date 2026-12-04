@@ -1,0 +1,22 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1c2430; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.login { text-align: center; padding-top: 80px; display: flex; flex-direction: column; align-items: center; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+header div { display: flex; gap: 12px; align-items: center; }
+button, input { font: inherit; padding: 6px 12px; border: 1px solid #b9c1cc; border-radius: 6px; background: #fff; color: inherit; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: #1f4e8c; color: #fff; }
+form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.day { background: #fff; border-radius: 8px; padding: 8px; }
+.day h4 { margin: 4px 0 8px; }
+.slot { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; margin-bottom: 8px; background: #e8f0fb; }
+.slot.clash { background: #fdecea; border: 2px solid #c0392b; }
+.slot em { color: #a12b1f; font-weight: 700; }
+.courses { display: flex; flex-wrap: wrap; gap: 8px; }
+.details { background: #fff; border-radius: 8px; padding: 4px 16px; margin-top: 12px; }
+dt { font-weight: 600; margin-top: 8px; }
+dd { margin: 2px 0 0; }
+.error { background: #fdecea; color: #8c1d13; padding: 10px 14px; border-radius: 6px; }
+.warning { background: #fff4d6; padding: 10px 14px; border-radius: 6px; }
+.empty { color: #66707d; }
